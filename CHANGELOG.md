@@ -14,6 +14,8 @@ way to update this template, but currently, we follow a pattern:
 
 ## Upcoming version 2026-XX-XX
 
+- [change] ListingPage: simplify thumbnail variants and remove 4x/6x variants.
+  [#985](https://github.com/sharetribe/web-template/pull/985)
 - [fix] Remove unnecessary console.error from missing translations on
   CheckoutPageRedirectReturn.test.js [#983](https://github.com/sharetribe/web-template/pull/983)
 
