@@ -500,7 +500,7 @@ describe('Duck', () => {
       expect(params['fields.image']).not.toContain('variants.listing-card-6x');
     });
 
-    it('returns the full browser set with all gallery crops', () => {
+    it('returns the full browser set without oversized thumb crops', () => {
       const params = getShowListingImageParams(listingImageConfig, true);
 
       expect(params).not.toHaveProperty('limit.images');
@@ -511,8 +511,6 @@ describe('Duck', () => {
         'variants.scaled-xlarge',
         'variants.listing-card',
         'variants.listing-card-2x',
-        'variants.listing-card-4x',
-        'variants.listing-card-6x',
         'variants.facebook',
         'variants.twitter',
         'variants.square-small',
@@ -520,8 +518,8 @@ describe('Duck', () => {
       ]);
       expect(params['imageVariant.listing-card']).toBe('w:400;h:400;fit:crop');
       expect(params['imageVariant.listing-card-2x']).toBe('w:800;h:800;fit:crop');
-      expect(params['imageVariant.listing-card-4x']).toBe('w:1600;h:1600;fit:crop');
-      expect(params['imageVariant.listing-card-6x']).toBe('w:2400;h:2400;fit:crop');
+      expect(params).not.toHaveProperty('imageVariant.listing-card-4x');
+      expect(params).not.toHaveProperty('imageVariant.listing-card-6x');
     });
   });
 
@@ -551,12 +549,16 @@ describe('Duck', () => {
               id,
               'imageVariant.listing-card': 'w:400;h:400;fit:crop',
               'imageVariant.listing-card-2x': 'w:800;h:800;fit:crop',
-              'imageVariant.listing-card-4x': 'w:1600;h:1600;fit:crop',
-              'imageVariant.listing-card-6x': 'w:2400;h:2400;fit:crop',
               include: ['author', 'author.profileImage', 'images', 'currentStock'],
             }),
           ],
         ]);
+        expect(sdk.listings.show.mock.calls[0][0]).not.toHaveProperty(
+          'imageVariant.listing-card-4x'
+        );
+        expect(sdk.listings.show.mock.calls[0][0]).not.toHaveProperty(
+          'imageVariant.listing-card-6x'
+        );
         expect(sdk.listings.show.mock.calls[0][0]).not.toHaveProperty('limit.images');
 
         const relevantActions = actions.filter(
