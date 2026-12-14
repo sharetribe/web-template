@@ -14,6 +14,8 @@ way to update this template, but currently, we follow a pattern:
 
 ## Upcoming version 2026-XX-XX
 
+- [fix] Fix a bug with incorrect availability being rendered in the availability calendar when
+  multiple price variants are enabled. [#987](https://github.com/sharetribe/web-template/pull/987)
 - [fix] ExpandingTextarea: improve height sync behavior and turn it into a functional component.
   [#986](https://github.com/sharetribe/web-template/pull/986)
 - [change] ListingPage: simplify thumbnail variants and remove 4x/6x variants.

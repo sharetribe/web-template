@@ -589,7 +589,11 @@ const FieldDateAndTimeInput = props => {
 
   // Currently available monthly data (reduced set of time slots data using intervalDuration: P1D)
   const [startMonth, endMonth] = getMonthlyFetchRange(monthlyTimeSlots, timeZone);
-  const options = { minDurationStartingInDay: minDurationStartingInInterval };
+  // minDurationStartingInInterval is passed from the .duck file, and returns the interval that is shortest out of
+  // all possible ranges. However, if a user has selected a specific range, we want to use that instead.
+  const options = {
+    minDurationStartingInDay: bookingLengthInMinutes || minDurationStartingInInterval,
+  };
   const monthlyTimeSlotsData = timeSlotsPerDate(
     startMonth,
     endMonth,
@@ -661,7 +665,9 @@ const FieldDateAndTimeInput = props => {
       // Note: endMonth is exclusive end time of the range.
       const tz = timeZone;
       const nextMonth = nextMonthFn(currentMonth, tz);
-      const options = { minDurationStartingInDay: minDurationStartingInInterval };
+      const options = {
+        minDurationStartingInDay: bookingLengthInMinutes || minDurationStartingInInterval,
+      };
       const monthlyTimeSlotsData = timeSlotsPerDate(
         currentMonth,
         nextMonth,
