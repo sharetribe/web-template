@@ -14,6 +14,8 @@ way to update this template, but currently, we follow a pattern:
 
 ## Upcoming version 2026-XX-XX
 
+## [v12.9.0] 2026-12-22
+
 - [add] robots.txt: add more user agents to the disallow list.
   [#988](https://github.com/sharetribe/web-template/pull/988)
 - [fix] Fix a bug with incorrect availability being rendered in the availability calendar when
@@ -24,6 +26,8 @@ way to update this template, but currently, we follow a pattern:
   [#985](https://github.com/sharetribe/web-template/pull/985)
 - [fix] Remove unnecessary console.error from missing translations on
   CheckoutPageRedirectReturn.test.js [#983](https://github.com/sharetribe/web-template/pull/983)
+
+  [v12.9.0]: https://github.com/sharetribe/web-template/compare/v12.8.0...v12.9.0
 
 ## [v12.8.0] 2026-11-19
 
